@@ -172,22 +172,25 @@ Le attività secondarie ti permettono di continuare, ma dopo la storia io sentiv
 
 Questi sono i voti personali che ho dato durante la nostra chiacchierata. La media aritmetica è 3,9 su 5; non è un punteggio ufficiale, ma un modo per riassumere cosa mi è piaciuto e cosa mi ha convinto meno.
 
-<table class="review-score-table">
-  <thead><tr><th scope="col">Aspetto</th><th scope="col">Voto</th></tr></thead>
-  <tbody>
-    <tr><td>Grafica e livello di dettaglio</td><td>5/5</td></tr>
-    <tr><td>Animazioni e resa dei personaggi</td><td>5/5</td></tr>
-    <tr><td>Mappa, ambienti ed esplorazione</td><td>4/5</td></tr>
-    <tr><td>Fluidità su PS5 standard</td><td>3/5</td></tr>
-    <tr><td>Missioni e attività secondarie</td><td>3/5</td></tr>
-    <tr><td>Storia e finale</td><td>4/5</td></tr>
-    <tr><td>NPC, comportamenti e reazioni</td><td>3/5</td></tr>
-    <tr><td>Guida e visuali</td><td>2/5</td></tr>
-    <tr><td>Combattimenti e sparatorie</td><td>4/5</td></tr>
-    <tr><td>Audio, musica e impianto 5.1</td><td>5/5</td></tr>
-    <tr><td>Caricamenti e avvio</td><td>5/5</td></tr>
-  </tbody>
-</table>
+<section class="review-score-card" aria-label="Scheda dei miei voti">
+  <header class="review-score-heading">
+    <div><p class="review-score-kicker">IL MIO PUNTEGGIO</p><h3>La mia scheda voti</h3></div>
+    <div class="review-average"><strong>3,9</strong><span>/ 5<br/>media personale</span></div>
+  </header>
+  <div class="review-score-grid">
+    <div class="review-score-item"><span>Grafica e livello di dettaglio</span><strong>5/5</strong></div>
+    <div class="review-score-item"><span>Animazioni e resa dei personaggi</span><strong>5/5</strong></div>
+    <div class="review-score-item"><span>Mappa, ambienti ed esplorazione</span><strong>4/5</strong></div>
+    <div class="review-score-item"><span>Fluidità su PS5 standard</span><strong>3/5</strong></div>
+    <div class="review-score-item"><span>Missioni e attività secondarie</span><strong>3/5</strong></div>
+    <div class="review-score-item"><span>Storia e finale</span><strong>4/5</strong></div>
+    <div class="review-score-item"><span>NPC, comportamenti e reazioni</span><strong>3/5</strong></div>
+    <div class="review-score-item"><span>Guida e visuali</span><strong>2/5</strong></div>
+    <div class="review-score-item"><span>Combattimenti e sparatorie</span><strong>4/5</strong></div>
+    <div class="review-score-item"><span>Audio, musica e impianto 5.1</span><strong>5/5</strong></div>
+    <div class="review-score-item"><span>Caricamenti e avvio</span><strong>5/5</strong></div>
+  </div>
+</section>
 
 
 ## Il mio bilancio
