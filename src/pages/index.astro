@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageViewTracker from '../components/PageViewTracker.astro';
 import { articles } from '../lib/content';
 const all = await articles();
-const latest = all.find(a => a.id === 'gta6-30fps-io-aspetto-il-pc') || all.find(a => a.data.section !== 'domande');
+const latest = all.find(a => a.id === 'gta-6-recensione-dopo-quasi-80-ore-ps5') || all.find(a => a.data.section !== 'domande');
 const problem = all.find(a => a.id === 'nas-per-famiglia');
 const curiosity = all.find(a => a.id === 'raid-spazio-livelli');
 const formatDate = (date: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);

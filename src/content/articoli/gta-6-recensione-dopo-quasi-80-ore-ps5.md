@@ -172,19 +172,22 @@ Le attività secondarie ti permettono di continuare, ma dopo la storia io sentiv
 
 Questi sono i voti personali che ho dato durante la nostra chiacchierata. La media aritmetica è 3,9 su 5; non è un punteggio ufficiale, ma un modo per riassumere cosa mi è piaciuto e cosa mi ha convinto meno.
 
-| Aspetto | Voto |
-| --- | --- |
-| Grafica e livello di dettaglio | 5/5 |
-| Animazioni e resa dei personaggi | 5/5 |
-| Mappa, ambienti ed esplorazione | 4/5 |
-| Fluidità su PS5 standard | 3/5 |
-| Missioni e attività secondarie | 3/5 |
-| Storia e finale | 4/5 |
-| NPC, comportamenti e reazioni | 3/5 |
-| Guida e visuali | 2/5 |
-| Combattimenti e sparatorie | 4/5 |
-| Audio, musica e impianto 5.1 | 5/5 |
-| Caricamenti e avvio | 5/5 |
+<table class="review-score-table">
+  <thead><tr><th scope="col">Aspetto</th><th scope="col">Voto</th></tr></thead>
+  <tbody>
+    <tr><td>Grafica e livello di dettaglio</td><td>5/5</td></tr>
+    <tr><td>Animazioni e resa dei personaggi</td><td>5/5</td></tr>
+    <tr><td>Mappa, ambienti ed esplorazione</td><td>4/5</td></tr>
+    <tr><td>Fluidità su PS5 standard</td><td>3/5</td></tr>
+    <tr><td>Missioni e attività secondarie</td><td>3/5</td></tr>
+    <tr><td>Storia e finale</td><td>4/5</td></tr>
+    <tr><td>NPC, comportamenti e reazioni</td><td>3/5</td></tr>
+    <tr><td>Guida e visuali</td><td>2/5</td></tr>
+    <tr><td>Combattimenti e sparatorie</td><td>4/5</td></tr>
+    <tr><td>Audio, musica e impianto 5.1</td><td>5/5</td></tr>
+    <tr><td>Caricamenti e avvio</td><td>5/5</td></tr>
+  </tbody>
+</table>
 
 
 ## Il mio bilancio
