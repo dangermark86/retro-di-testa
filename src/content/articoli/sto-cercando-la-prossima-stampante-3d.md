@@ -7,6 +7,9 @@ date: "2026-12-04"
 draft: false
 customPage: false
 tags: ["Stampa 3D"]
+image: "/immagini/stampa-3d/scelta-stampante/copertina-ricerca-stampante-3d.png"
+imageAlt: "Stampante 3D in un laboratorio domestico mentre realizza il cabinet di una cassa acustica"
+imageCaption: "La ricerca della prossima stampante riparte dai progetti che voglio costruire. Copertina originale creata con IA."
 ---
 
 L’ultima stampante 3D che ho avuto è stata la Creality K2 Plus. A un certo punto ho deciso di venderla: stampavo poco, la macchina restava ferma a prendere polvere e durante l’utilizzo avevo incontrato diversi problemi. L’ho venduta online a un prezzo ragionevole e per qualche mese ho pensato che la stampa 3D fosse ormai un hobby messo da parte.
