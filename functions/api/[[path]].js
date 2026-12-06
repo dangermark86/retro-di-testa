@@ -516,11 +516,11 @@ async function cmsAsset(request,env) {
   const auth=await requireSession(request,env,['owner']); if(auth.error)return auth.error;
   if(!auth.session.totp_enabled)return json({error:'Prima attiva la verifica in due passaggi nella sezione Sicurezza.'},403);
   const gate=requireRecentAuth(auth.session); if(gate)return gate;
-  const type=(request.headers.get('content-type')||'').split(';')[0].toLowerCase(),extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+  const type=(request.headers.get('content-type')||'').split(';')[0].toLowerCase(),extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/bmp':'bmp'};
   if(!extensions[type])return json({error:'Formato immagine non supportato. Usa JPG, PNG, WebP o GIF.'},415);
-  if(Number(request.headers.get('content-length')||0)>5*1024*1024)return json({error:'La foto supera 5 MB.'},413);
-  const bytes=new Uint8Array(await request.arrayBuffer()); if(!bytes.length||bytes.length>5*1024*1024)return json({error:'Foto vuota o troppo grande.'},413);
-  const valid=type==='image/jpeg'&&bytes[0]===0xff&&bytes[1]===0xd8||type==='image/png'&&bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4e&&bytes[3]===0x47||type==='image/webp'&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP'||type==='image/gif'&&String.fromCharCode(...bytes.slice(0,3))==='GIF';
+  if(Number(request.headers.get('content-length')||0)>15*1024*1024)return json({error:'La foto supera 15 MB.'},413);
+  const bytes=new Uint8Array(await request.arrayBuffer()); if(!bytes.length||bytes.length>15*1024*1024)return json({error:'Foto vuota o troppo grande.'},413);
+  const valid=type==='image/jpeg'&&bytes[0]===0xff&&bytes[1]===0xd8||type==='image/png'&&bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4e&&bytes[3]===0x47||type==='image/webp'&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP'||type==='image/gif'&&String.fromCharCode(...bytes.slice(0,3))==='GIF'||type==='image/bmp'&&bytes[0]===0x42&&bytes[1]===0x4d;
   if(!valid)return json({error:'Il contenuto del file non corrisponde a una foto valida.'},400);
   const original=clean(decodeURIComponent(request.headers.get('x-file-name')||'immagine'),120).replace(/\.[^.]+$/,''),name=slugify(original)||'immagine',folder=new Date().toISOString().slice(0,7),path=`public/immagini/cms/${folder}/${name}-${randomToken(5)}.${extensions[type]}`;
   await githubWrite(env,path,bytesBase64(bytes),`Aggiunge immagine CMS ${name}`,null,true);
