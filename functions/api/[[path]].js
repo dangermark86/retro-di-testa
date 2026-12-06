@@ -444,8 +444,11 @@ async function commentReaction(request, env, id) {
   return json({mine:value,likes:totals.likes||0,dislikes:totals.dislikes||0});
 }
 
-const cmsKinds = ['articolo','guida','recensione'];
+const cmsKinds = ['articolo','guida','recensione','post'];
 const cmsCategories = ['guide','soluzioni','test','recensioni'];
+const cmsPlacements = ['articoli','guide','progetti','tecnologie-del-passato','stampa-3d','progetti-3d','articoli-3d','recensioni-3d','tutorial-3d'];
+const cmsMetadata = item => JSON.stringify({tags:item.tags,kind:item.kind,placement:item.placement});
+const readCmsMetadata = row => {let value;try{value=JSON.parse(row.tags_json||'[]');}catch{value=[];}return Array.isArray(value)?{tags:value,kind:row.kind,placement:'articoli'}:{tags:Array.isArray(value.tags)?value.tags:[],kind:cmsKinds.includes(value.kind)?value.kind:row.kind,placement:cmsPlacements.includes(value.placement)?value.placement:'articoli'};};
 const slugify = value => clean(value,180).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140);
 const safeMarkdown = value => {
   const text = String(value || '').replace(/\0/g,'').slice(0,250000);
@@ -453,16 +456,17 @@ const safeMarkdown = value => {
   return text;
 };
 const cmsPayload = data => {
-  const title = clean(data.title,180), description = clean(data.description,320), kind = cmsKinds.includes(data.kind) ? data.kind : 'articolo', category = cmsCategories.includes(data.category) ? data.category : 'soluzioni';
+  const title = clean(data.title,180), description = clean(data.description,320), kind = cmsKinds.includes(data.kind) ? data.kind : 'articolo', category = cmsCategories.includes(data.category) ? data.category : 'soluzioni', placement = cmsPlacements.includes(data.placement) ? data.placement : 'articoli';
   const slug = slugify(data.slug || title), tags = Array.isArray(data.tags) ? data.tags.map(x=>clean(x,50)).filter(Boolean).slice(0,20) : [];
   if (!title || !description || !slug) throw new Error('Titolo, descrizione e indirizzo sono obbligatori.');
-  return {title,description,kind,category,slug,body:safeMarkdown(data.body),tags,image:clean(data.image,300)||null,imageAlt:clean(data.imageAlt,240)||null};
+  return {title,description,kind,category,placement,slug,body:safeMarkdown(data.body),tags,image:clean(data.image,300)||null,imageAlt:clean(data.imageAlt,240)||null};
 };
-const cmsRow = row => ({id:row.id,slug:row.slug,kind:row.kind,title:row.title,description:row.description,category:row.category,body:row.body,tags:JSON.parse(row.tags_json||'[]'),image:row.image,imageAlt:row.image_alt,status:row.status,publishedAt:row.published_at,createdAt:row.created_at,updatedAt:row.updated_at});
+const cmsRow = row => ({id:row.id,slug:row.slug,...readCmsMetadata(row),title:row.title,description:row.description,category:row.category,body:row.body,image:row.image,imageAlt:row.image_alt,status:row.status,publishedAt:row.published_at,createdAt:row.created_at,updatedAt:row.updated_at});
 const saveRevision = async (env,row,userId,action) => env.DB.prepare('INSERT INTO cms_revisions (id,content_id,snapshot_json,action,created_by) VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),row.id,JSON.stringify(cmsRow(row)),action,userId).run();
 const markdownFile = (item,draft) => {
-  const section = item.kind === 'progetto' ? 'progetto' : 'articolo';
-  const front = {section,title:item.title,description:item.description,category:item.category,date:new Date().toISOString().slice(0,10),draft,tags:item.tags,image:item.image||undefined,imageAlt:item.imageAlt||undefined};
+  const section = ['progetti','progetti-3d'].includes(item.placement) ? 'progetto' : 'articolo';
+  const tags = item.placement.endsWith('-3d') || item.placement === 'stampa-3d' ? [...new Set([...item.tags,'Stampa 3D'])] : item.tags;
+  const front = {section,placement:item.placement,title:item.title,description:item.description,category:item.category,date:new Date().toISOString().slice(0,10),draft,tags,image:item.image||undefined,imageAlt:item.imageAlt||undefined};
   return `---\n${Object.entries(front).filter(([,v])=>v!==undefined).map(([k,v])=>`${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${item.body.trim()}\n`;
 };
 const utf8Base64 = value => { const bytes = encoder.encode(value); let binary=''; for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(binary); };
@@ -495,7 +499,7 @@ async function cmsGet(request,env,id) {
 async function cmsCreate(request,env) {
   const auth=await requireSession(request,env,['owner','admin']); if(auth.error)return auth.error;
   const item=cmsPayload(await body(request)),id=crypto.randomUUID();
-  try{await env.DB.prepare('INSERT INTO cms_contents (id,slug,kind,title,description,category,body,tags_json,image,image_alt,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,item.slug,item.kind,item.title,item.description,item.category,item.body,JSON.stringify(item.tags),item.image,item.imageAlt,auth.session.id,auth.session.id).run();}
+  try{await env.DB.prepare('INSERT INTO cms_contents (id,slug,kind,title,description,category,body,tags_json,image,image_alt,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,item.slug,item.kind==='post'?'articolo':item.kind,item.title,item.description,item.category,item.body,cmsMetadata(item),item.image,item.imageAlt,auth.session.id,auth.session.id).run();}
   catch{return json({error:'Esiste già un contenuto con questo indirizzo.'},409);}
   const row=await env.DB.prepare('SELECT * FROM cms_contents WHERE id=?').bind(id).first(); await saveRevision(env,row,auth.session.id,'created'); await securityEvent(env,request,auth.session.id,'cms_created',item.slug); return json({content:cmsRow(row)},201);
 }
@@ -504,7 +508,7 @@ async function cmsUpdate(request,env,id) {
   const existing=await env.DB.prepare('SELECT * FROM cms_contents WHERE id=?').bind(id).first(); if(!existing)return json({error:'Contenuto non trovato.'},404);
   const item=cmsPayload(await body(request));
   if(existing.repository_sha && existing.slug!==item.slug)return json({error:'Dopo la prima pubblicazione l’indirizzo non può essere cambiato dal CMS. Crea una nuova bozza per evitare collegamenti rotti.'},409);
-  try{await env.DB.prepare('UPDATE cms_contents SET slug=?,kind=?,title=?,description=?,category=?,body=?,tags_json=?,image=?,image_alt=?,updated_by=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(item.slug,item.kind,item.title,item.description,item.category,item.body,JSON.stringify(item.tags),item.image,item.imageAlt,auth.session.id,id).run();}
+  try{await env.DB.prepare('UPDATE cms_contents SET slug=?,kind=?,title=?,description=?,category=?,body=?,tags_json=?,image=?,image_alt=?,updated_by=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(item.slug,item.kind==='post'?'articolo':item.kind,item.title,item.description,item.category,item.body,cmsMetadata(item),item.image,item.imageAlt,auth.session.id,id).run();}
   catch{return json({error:'Esiste già un contenuto con questo indirizzo.'},409);}
   const row=await env.DB.prepare('SELECT * FROM cms_contents WHERE id=?').bind(id).first(); await saveRevision(env,row,auth.session.id,'updated'); return json({content:cmsRow(row)});
 }

@@ -5,24 +5,24 @@ import ArticleActions from '../../components/ArticleActions.astro';
 import Comments from '../../components/Comments.astro';
 import ContentTracker from '../../components/ContentTracker.astro';
 import Base from '../../layouts/Base.astro';
-import { articles, categories } from '../../lib/content';
+import { allContent, categories } from '../../lib/content';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-  return (await articles())
-    .filter(article => !article.data.customPage)
+  return (await allContent())
+    .filter(article => !article.data.customPage && (article.data.section !== 'progetto' || Boolean(article.data.placement)))
     .map(article => ({ params: { id: article.id }, props: { article } }));
 }
 
 const { article } = Astro.props;
-const visible = await articles();
+const visible = await allContent();
 const related = visible.filter(item => item.data.parent === article.id);
 const parent = visible.find(item => item.id === article.data.parent);
 const { Content, headings } = await render(article);
 const minutes = Math.max(1, Math.ceil((article.body || '').split(/\s+/).length / 200));
 const is3D = article.data.tags.includes('Stampa 3D');
-const articleIndex = is3D ? '/articoli-3d/' : '/articoli/';
-const articleIndexLabel = is3D ? 'Articoli 3D' : 'Tutti gli articoli';
+const placementDestinations:Record<string,[string,string]> = {articoli:['/articoli/','Tutti gli articoli'],guide:['/guide/','Guide'],progetti:['/progetti/','Progetti'],'tecnologie-del-passato':['/tecnologie-del-passato/','Tecnologie del passato'],'stampa-3d':['/stampa-3d/','Stampa 3D'],'progetti-3d':['/progetti-3d/','Progetti 3D'],'articoli-3d':['/articoli-3d/','Articoli 3D'],'recensioni-3d':['/stampa-3d/recensioni/','Recensioni stampa 3D'],'tutorial-3d':['/stampa-3d/tutorial/','Tutorial stampa 3D']};
+const [articleIndex,articleIndexLabel] = placementDestinations[article.data.placement || ''] || (is3D ? ['/articoli-3d/','Articoli 3D'] : ['/articoli/','Tutti gli articoli']);
 ---
 <Base title={`${article.data.title} — Retro di testa`} description={article.data.description} noindex={article.data.draft}>
   <article class="wrap article">

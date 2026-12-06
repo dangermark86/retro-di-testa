@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Archive from '../../components/Archive.astro';
+import { articles } from '../../lib/content';
+const cmsGuides=(await articles()).filter(item=>item.data.placement==='guide');
 ---
 <Base title="Guide — Retro di testa" description="Guide pratiche alla tecnologia, spiegate con parole semplici.">
   <section class="wrap guide-archive">
@@ -9,4 +12,5 @@ import Base from '../../layouts/Base.astro';
       <div><p class="eyebrow">GUIDA 01 · IPHONE</p><h2>Come utilizzare un iPhone per la prima volta</h2><p>Una guida pensata per chi arriva da Android, ha già configurato il telefono e ora vuole capire dove sono le cose e quali gesti usare.</p><span class="text-link">Apri la guida <span>→</span></span></div>
     </a>
   </section>
+  {cmsGuides.length>0&&<section class="wrap archive"><h2>Altre guide</h2><Archive items={cmsGuides}/></section>}
 </Base>

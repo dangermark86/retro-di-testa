@@ -4,7 +4,7 @@ import Archive from '../../components/Archive.astro';
 import { articles } from '../../lib/content';
 
 const items = (await articles()).filter(article =>
-  article.data.section !== 'progetto' && article.data.tags.includes('Stampa 3D')
+  article.data.section !== 'progetto' && (article.data.tags.includes('Stampa 3D') || article.data.placement==='articoli-3d')
 );
 ---
 <Base title="Articoli 3D — Retro di testa" description="Esperienze, prove e scelte raccontate da chi usa davvero la stampa 3D.">

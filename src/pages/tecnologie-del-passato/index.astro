@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Archive from '../../components/Archive.astro';
+import { articles } from '../../lib/content';
+const items=(await articles()).filter(item=>item.data.placement==='tecnologie-del-passato'||item.id==='lightscribe-etichette-laser');
+---
+<Base title="Tecnologie del passato — Retro di testa" description="Tecnologie di ieri raccontate, provate e rimesse in funzione.">
+  <section class="wrap archive">
+    <p class="eyebrow">RETRO DI TESTA</p>
+    <h1>Tecnologie del passato.</h1>
+    <p class="lead">Oggetti, formati e idee che hanno segnato il nostro modo di usare la tecnologia.</p>
+    <Archive items={items}/>
+  </section>
+</Base>
