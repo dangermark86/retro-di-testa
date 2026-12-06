@@ -240,7 +240,7 @@ async function reauthenticate(request, env) {
 
 async function setupTotp(request, env) {
   const auth = await requireSession(request,env,['owner']); if (auth.error) return auth.error;
-  const gate = requireRecentAuth(auth.session); if (gate) return gate;
+  
   const secret = base32Encode(crypto.getRandomValues(new Uint8Array(20)));
   await env.DB.prepare('UPDATE users SET totp_pending_secret=? WHERE id=?').bind(secret,auth.session.id).run();
   const issuer = encodeURIComponent('Retro di testa');
@@ -275,7 +275,7 @@ async function securityOverview(request, env) {
 
 async function revokeSession(request, env, id) {
   const auth = await requireSession(request,env,['owner']); if (auth.error) return auth.error;
-  const gate = requireRecentAuth(auth.session); if (gate) return gate;
+  
   const current = await sha256(parseCookies(request)[SESSION_COOKIE] || '');
   if (id === current) return json({error:'Per chiudere la sessione attuale usa Esci.'},400);
   await env.DB.prepare('DELETE FROM sessions WHERE token_hash=? AND user_id=?').bind(id,auth.session.id).run();
@@ -515,7 +515,7 @@ async function cmsUpdate(request,env,id) {
 async function cmsAsset(request,env) {
   const auth=await requireSession(request,env,['owner']); if(auth.error)return auth.error;
   if(!auth.session.totp_enabled)return json({error:'Prima attiva la verifica in due passaggi nella sezione Sicurezza.'},403);
-  const gate=requireRecentAuth(auth.session); if(gate)return gate;
+  
   const type=(request.headers.get('content-type')||'').split(';')[0].toLowerCase(),extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
   if(!extensions[type])return json({error:'Formato immagine non supportato. Usa JPG, PNG, WebP o GIF.'},415);
   if(Number(request.headers.get('content-length')||0)>5*1024*1024)return json({error:'La foto supera 5 MB.'},413);
@@ -530,7 +530,7 @@ async function cmsAsset(request,env) {
 async function cmsAction(request,env,id) {
   const auth=await requireSession(request,env,['owner']); if(auth.error)return auth.error;
   if(!auth.session.totp_enabled)return json({error:'Prima attiva la verifica in due passaggi nella sezione Sicurezza.'},403);
-  const gate=requireRecentAuth(auth.session); if(gate)return gate;
+  
   const row=await env.DB.prepare('SELECT * FROM cms_contents WHERE id=?').bind(id).first(); if(!row)return json({error:'Contenuto non trovato.'},404);
   const data=await body(request),action=data.action,item=cmsRow(row),filePath=`src/content/articoli/${item.slug}.md`;
   if(action==='publish'||action==='hide'||action==='draft'||action==='trash'){
