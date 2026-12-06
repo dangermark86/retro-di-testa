@@ -13,7 +13,7 @@ assert(staff.includes('noindex,nofollow'),'L’area staff deve restare esclusa d
 let links=0;
 for(const file of htmlFiles){
   const html=readFileSync(file,'utf8');
-  if(file !== 'dist/404.html' && file !== 'dist/staff/index.html'){
+  if(file !== 'dist/404.html' && !file.startsWith('dist/staff/')){
     assert(!html.includes('noindex'),`Pagina pubblica marcata noindex: ${file}`);
     assert(html.includes('<link rel="canonical" href="https://retroditesta.com/'),`Canonical mancante: ${file}`);
   }

@@ -1,20 +1,20 @@
 ---
-title: "Ho venduto la K2 Plus: scegliere la prossima stampante 3D è più difficile del previsto"
-description: "Dopo aver venduto la Creality K2 Plus, torno a cercare una stampante per nuovi progetti. Volume, camera calda, sistemi multicolore e manutenzione: ogni modello ha un compromesso."
+title: "Dopo la K2 Plus, ho scelto la Flashforge Creator 5 Pro: perché le recensioni non mi bastano"
+description: "Dopo aver venduto la K2 Plus ho confrontato per settimane volume, sprechi, manutenzione e sistemi multi-testa. Ho scelto la Flashforge Creator 5 Pro: ecco perché, e cosa ancora non mi convince delle recensioni."
 section: "articolo"
 category: "guide"
-date: "2026-12-04"
+date: "2026-12-06"
 draft: false
 customPage: false
 tags: ["Stampa 3D"]
 image: "/immagini/stampa-3d/scelta-stampante/copertina-ricerca-stampante-3d.png"
-imageAlt: "Stampante 3D in un laboratorio domestico mentre realizza il cabinet di una cassa acustica"
-imageCaption: "La ricerca della prossima stampante riparte dai progetti che voglio costruire. Copertina originale creata con IA."
+imageAlt: "Stampante 3D in un laboratorio domestico mentre realizza una parte di cassa acustica"
+imageCaption: "Immagine di copertina editoriale: rappresenta i progetti che voglio riprendere, non è una fotografia della Creator 5 Pro."
 ---
 
 L’ultima stampante 3D che ho avuto è stata la Creality K2 Plus. A un certo punto ho deciso di venderla: stampavo poco, la macchina restava ferma a prendere polvere e durante l’utilizzo avevo incontrato diversi problemi. L’ho venduta online a un prezzo ragionevole e per qualche mese ho pensato che la stampa 3D fosse ormai un hobby messo da parte.
 
-Poi sono tornate le idee. Nuovi progetti, magari altre casse acustiche, oppure oggetti che vorrei provare a progettare e realizzare. Mi è tornata anche la voglia di riprendere un’attività che per un periodo mi aveva appassionato parecchio. E insieme alla voglia è arrivata la domanda: **quale stampante compro?**
+Poi sono tornate le idee: nuove casse acustiche e altri oggetti che vorrei progettare e realizzare. Mi è tornata la voglia di riprendere un’attività che per un periodo mi aveva appassionato parecchio. E insieme alla voglia è arrivata la domanda: **quale stampante compro?** Dopo settimane passate a confrontare modelli, la risposta l’ho trovata: ho acquistato una Flashforge Creator 5 Pro. La consegna è prevista per martedì 8 dicembre. In questo articolo racconto il percorso che mi ha portato a sceglierla; la recensione vera arriverà dopo le prove.
 
 Non cercavo una macchina costosa come la K2 Plus. Volevo spendere meno, ma trovare comunque una stampante valida, costruita bene e adatta a progetti anche impegnativi. Il problema è che oggi le alternative sono tante e ognuna sembra promettere qualcosa di interessante, lasciando però fuori una caratteristica che per me conta.
 
@@ -40,7 +40,7 @@ C’è poi l’umidità del filamento. Alcuni sistemi di gestione delle bobine p
 
 ### Bambu Lab P2S Combo e una macchina di fascia superiore
 
-Tra i modelli che avevo messo a confronto c’erano la P2S Combo e una macchina di fascia superiore. La P2S mi sembrava interessante per il prezzo e per il sistema multicolore; il volume più contenuto rispetto alla K2 Plus e la gestione della camera erano invece tra gli aspetti su cui continuavo a riflettere. La macchina più costosa mi attirava, ma non volevo affrontare una spesa troppo alta o trascinarmi rate per molto tempo.
+Tra i modelli che avevo messo a confronto c’erano la P2S Combo, la H2D e la più recente P3C. Bambu Lab mi attirava per l’ecosistema e per lo slicer, che considero un punto forte. La P2S aveva un prezzo più accessibile, ma il volume più contenuto e alcune funzioni che cercavo continuavano a lasciarmi dubbi. La H2D mi interessava, ma non volevo affrontare una spesa troppo alta o trascinarmi rate per molto tempo.
 
 ![Stampante Bambu Lab P2S con sistema AMS sopra la macchina](/immagini/stampa-3d/scelta-stampante/bambu-p2s-combo.png)
 
@@ -49,6 +49,8 @@ Tra i modelli che avevo messo a confronto c’erano la P2S Combo e una macchina 
 ![Stampante Bambu Lab H2D vista frontalmente](/immagini/stampa-3d/scelta-stampante/bambu-h2d-fronte.png)
 
 *Bambu Lab H2D: una delle configurazioni che ho valutato durante il confronto.*
+
+La P3C era tra le alternative finali: la configurazione che avevo confrontato costava circa 1.149 euro nella versione base e circa 1.299 euro con sette teste. Sono prezzi che avevo trovato in Germania durante la ricerca, non un listino garantito. La Creator 5 Pro l’ho pagata 699 euro: circa 450 euro in meno rispetto alla versione base e 600 in meno rispetto alla configurazione più completa. Per me la differenza era difficile da giustificare, soprattutto perché avrei dovuto aggiungere altri moduli per alcune funzioni che cercavo, come la gestione del calore o l’essiccazione dei filamenti. Lo slicer Bambu mi piace, ma nel mio budget e per i miei progetti il rapporto tra spesa e vantaggi non tornava.
 
 ### Anycubic Kobra S1 e Kobra S1 Max
 
@@ -62,17 +64,17 @@ Ho guardato anche le proposte Anycubic, compresa la Kobra S1 Max Combo. Il volum
 
 *Anycubic Kobra S1 Max: una delle alternative che ho valutato, pur avendo ancora dubbi sulla qualità nel lungo periodo.*
 
-### Flashforge Creator a quattro teste
+### Flashforge Creator 5 Pro: quella che ho scelto
 
-Un’altra macchina che ho guardato è la Flashforge Creator a quattro teste. Mi interessa l’idea di avere più teste di stampa, ma ci sono due versioni: una aperta, senza copertura superiore e portella, e una versione Pro più chiusa.
+La Creator 5 Pro ha quattro teste di stampa indipendenti. La velocità di cambio e la possibilità di lasciare ogni testa pronta con il proprio materiale mi hanno convinto a provare una tecnologia diversa dalle CoreXY che ho avuto finora. Il modello Pro è più chiuso rispetto alla versione base e, secondo le specifiche che ho consultato, la camera può essere riscaldata fino a 65 °C.
 
-Il piatto da 256 × 256 millimetri è il limite che mi lascia più perplesso. Nel 2026 una misura del genere può andare bene per molti, ma io sono abituato a un’area più ampia e penso anche a chi stampa componenti lunghi o parti grandi.
+Il piatto da 256 × 256 millimetri resta il limite che mi lascia più perplesso. Io sono abituato a un’area ampia e penso anche a chi stampa componenti lunghi o parti grandi. Dopo i 350 × 350 × 350 millimetri della K2 Plus, so che questo compromesso lo sentirò.
 
-Anche la gestione delle bobine mi lascia una domanda aperta. Le bobine sono disposte ai lati e non sembrano racchiuse in un sistema chiuso che le protegga dall’umidità. Vorrei capire quanto incida davvero nella pratica e se servano accorgimenti aggiuntivi per conservare correttamente i filamenti.
+Anche la gestione delle bobine mi lascia una domanda aperta. Sono disposte ai lati e non racchiuse in un box che le protegga dall’umidità o le asciughi. Voglio capire quanto incida nella pratica e quali accorgimenti serviranno per conservarle correttamente.
 
 ![Flashforge Creator 5 Pro con quattro bobine montate sul lato](/immagini/stampa-3d/scelta-stampante/flashforge-creator-5-pro.png)
 
-*Flashforge Creator 5 Pro: l’immagine mostra le bobine montate lateralmente; per me protezione e conservazione del filamento sono aspetti da approfondire.*
+*Flashforge Creator 5 Pro: le bobine sono montate lateralmente; protezione e conservazione del filamento sono aspetti che voglio approfondire.*
 
 ### Qidi Q2
 
@@ -80,9 +82,11 @@ Una macchina che mi ha colpito è stata la Qidi Q2, con un volume indicato di 27
 
 ![Stampante Qidi Q2 vista frontalmente](/immagini/stampa-3d/scelta-stampante/qidi-q2.png)
 
-*Qidi Q2: mi ha colpito la costruzione, ma prima di scegliere vorrei capire meglio il sistema Combo e la manutenzione.*
+*Qidi Q2: mi aveva colpito la costruzione, ma volevo capire meglio il sistema Combo e la manutenzione.*
 
 Mi ha colpito anche un dettaglio dell’estrusore. Dalle immagini e dalle informazioni che avevo visto, sembra esserci una piccola copertura fissata con due viti, che permetterebbe di raggiungere più facilmente un frammento di filamento bloccato. È proprio il genere di particolare che vorrei vedere meglio prima di comprare: non solo cosa sa fare la stampante, ma quanto è semplice intervenire quando qualcosa va storto.
+
+Nel gruppo delle alternative finali c’era anche la Snapmaker U1. L’idea di cambiare l’intera testa invece di spurgare e ricaricare un singolo ugello andava nella direzione che volevo esplorare. Ho guardato anche modelli annunciati o non ancora disponibili; aspettarli avrebbe potuto aprire altre possibilità, ma volevo una macchina acquistabile e riprendere i miei progetti.
 
 ## L’esperienza con la K2 Plus mi ha cambiato i criteri
 
@@ -116,8 +120,10 @@ Capisco che un video debba mantenere l’attenzione e che molti cerchino di rest
 
 Anche i siti dei produttori non sempre rispondono a queste domande. Si trovano molte foto delle funzioni e tante specifiche, ma non sempre un’esplosione chiara dell’estrusore o una vista dettagliata dei componenti interni. Per chi vuole iniziare a stampare, sapere che la macchina è semplice da usare può bastare. Per chi ha esperienza o deve lavorare a lungo, capire come è costruita e come si ripara è una parte importante della scelta.
 
-Non voglio criticare i recensori: provare una macchina, filmare, montare e pubblicare un video richiede tempo. Ma io, mentre cerco la mia prossima stampante, sento la mancanza di prove più approfondite. Se riuscirò a scegliere una macchina, vorrei raccontarla con test, grafici, immagini ravvicinate e verifiche che aiutino a capire non solo come stampa, ma anche come si mantiene. Anche un video di quaranta minuti può essere utile, se mostra davvero quello che serve sapere prima di spendere i propri soldi.
+Non voglio criticare i recensori: provare una macchina, filmare, montare e pubblicare un video richiede tempo. Ma io, mentre cercavo la prossima stampante, sentivo la mancanza di prove più approfondite. Dopo aver scelto, mi sono accorto che il problema resta: le recensioni mi hanno dato spesso tante specifiche, ma pochi elementi per capire quanto sia semplice intervenire quando il filamento si blocca, come si comporti dopo molte ore e quanta materia si sprechi davvero.
 
-Per ora non ho ancora scelto. Continuo a confrontare modelli e a chiedermi quale compromesso abbia più senso per i progetti che voglio realizzare. **La stampante ideale forse non esiste; quello che cerco è una macchina adatta al mio modo di stampare, affidabile e abbastanza semplice da sistemare quando qualcosa si inceppa.**
+Non ho scelto la Creator 5 Pro perché sia già promossa. L’ho comprata perché, tra prezzo, quattro teste, camera riscaldata e il desiderio di ridurre gli spurghi, mi è sembrata il compromesso più sensato per ripartire. Il cambio di testa dovrebbe ridurre gli scarti rispetto alle CoreXY multi-materiale che conosco; non significa che ogni stampa sarà a scarto zero: uno spurgo iniziale può restare necessario. Voglio pesare il materiale e raccontare quello che succede davvero, invece di trasformare una promessa in un risultato prima ancora di averla provata.
 
-Quando la scelta sarà fatta e la nuova stampante arriverà a casa, racconterò il prodotto con la mia chiave di lettura: non solo le specifiche e qualche stampa riuscita, ma anche la costruzione, la manutenzione, gli eventuali problemi e le prove che ritengo davvero utili a chi sta valutando l’acquisto.
+La consegna è prevista per **martedì 8 dicembre**. Quando arriverà, partirò dall’installazione e dalla configurazione, poi guarderò da vicino i cambi di testa, la gestione dei materiali, la camera riscaldata e la praticità delle bobine laterali. Voglio usarla su progetti che mi interessano, compresi quelli legati alle casse acustiche, e annotare i problemi invece di limitarmi a mostrare le stampe riuscite.
+
+La recensione la farò con la mia chiave di lettura: più lunga e concreta, con fotografie, prove, misurazioni degli scarti e attenzione alla manutenzione. Non ho intenzione di smontare ogni componente, ma mostrerò quello che si può osservare e fare nell’uso normale. Se la Creator 5 Pro mi semplificherà la vita, lo dirò; se emergeranno limiti, ci saranno anche quelli. La scelta è fatta. Il verdetto, invece, deve ancora arrivare.

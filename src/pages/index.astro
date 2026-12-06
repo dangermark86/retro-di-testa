@@ -3,15 +3,13 @@ import Base from '../layouts/Base.astro';
 import PageViewTracker from '../components/PageViewTracker.astro';
 import { articles } from '../lib/content';
 const all = await articles();
-const latest = all.find(a => a.id === 'gta-6-recensione-dopo-quasi-80-ore-ps5') || all.find(a => a.data.section !== 'domande');
-const problem = all.find(a => a.id === 'nas-per-famiglia');
-const curiosity = all.find(a => a.id === 'raid-spazio-livelli');
+const latest = all[0];
+const latestArticles = all.slice(0, 6);
 const formatDate = (date: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 ---
 <Base>
 <PageViewTracker id="homepage" title="Homepage" />
 <section class="cinema-hero wrap" id="inizio">
-  <div class="cosmo-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="cinema-hero-copy">
     <p class="cinema-kicker">MARCO SALA · TECNOLOGIA USATA DAVVERO</p>
     <h1><span class="cinema-word">Capire.</span><span class="cinema-word">Provare.</span><span class="cinema-word">Costruire.</span></h1>
@@ -20,10 +18,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('it-IT', { day: 'nume
   </div>
   {latest && <a class="cinema-hero-image" href={`/articoli/${latest.id}/`}><span>ULTIMO CONTENUTO</span><img src={latest.data.image} alt={latest.data.imageAlt || ''}/><time datetime={latest.data.date.toISOString()}>PUBBLICATO · {formatDate(latest.data.date).toUpperCase()}</time></a>}
 </section>
-<section class="cinema-rail wrap" aria-label="Percorsi principali">
-  <a href="/articoli/"><b>01</b><span><strong>Ho un problema</strong><small>Soluzioni nate dall’esperienza reale</small></span></a>
-  <a href="/guide/"><b>02</b><span><strong>Voglio capire</strong><small>Guide spiegate senza salti</small></span></a>
-  <a href="/progetti/"><b>03</b><span><strong>Voglio costruire</strong><small>Progetti, prove ed errori</small></span></a>
+<section class="home-paths wrap" aria-label="Esplora il sito">
+  <a href="/articoli/"><strong>Articoli</strong><span>Esperienze e soluzioni</span></a>
+  <a href="/guide/"><strong>Guide</strong><span>Spiegazioni pratiche</span></a>
+  <a href="/progetti/"><strong>Progetti</strong><span>Idee costruite sul serio</span></a>
 </section>
 <section class="cinema-project cinema-reveal" id="progetti"><div class="wrap">
   <header class="cinema-section-head"><div><p class="cinema-number">02 · DAL MIO BANCO DI LAVORO</p><h2>Non solo prove.<br/>Anche progetti.</h2></div><p>Quando una soluzione pronta non mi convince, provo a costruirne una. Qui trovi il percorso completo, compresi gli errori.</p></header>
@@ -31,10 +29,21 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('it-IT', { day: 'nume
   <a class="cinema-all-projects" href="/progetti/">Guarda tutti i progetti →</a>
 </div></section>
 <section class="cinema-editorial cinema-reveal" id="articoli"><div class="wrap">
-  <header class="cinema-section-head"><div><p class="cinema-number">03 · ARTICOLI E CURIOSITÀ</p><h2>Un problema.<br/>Una domanda.<br/>Una prova.</h2></div><p>Contenuti nati da qualcosa che non funzionava, da un dubbio concreto o dalla voglia di capire cosa c’è dietro.</p></header>
-  <div class="cinema-editorial-grid">
-    {problem && <a class="cinema-editorial-card primary" href={`/articoli/${problem.id}/`}><span class="cinema-card-sign">?</span><p class="cinema-kicker">RISOLVERE UN PROBLEMA · {formatDate(problem.data.date)}</p><h3>{problem.data.title}</h3><p>{problem.data.description}</p></a>}
-    {curiosity && <a class="cinema-editorial-card" href={`/articoli/${curiosity.id}/`}><span class="cinema-card-sign">+</span><p class="cinema-kicker">DOMANDE E CURIOSITÀ · {formatDate(curiosity.data.date)}</p><h3>{curiosity.data.title}</h3><p>{curiosity.data.description}</p></a>}
+  <header class="cinema-section-head"><div><p class="cinema-number">ARTICOLI RECENTI</p><h2>Le ultime storie.</h2></div><p>Esperienze, prove e domande concrete. Ogni articolo parte da qualcosa che ho usato, costruito o cercato di capire.</p></header>
+  <div class="home-latest-grid">
+    {latestArticles.map((article, index) => <a class={`home-latest-card ${index === 0 ? 'featured' : ''}`} href={`/articoli/${article.id}/`}>
+      <div class="home-latest-image">
+        {article.data.image && <img src={article.data.image} alt={article.data.imageAlt || ''} loading={index < 2 ? 'eager' : 'lazy'} />}
+        {!article.data.image && <span class="home-latest-placeholder">RETRO<br/>DI TESTA</span>}
+        <span class="home-latest-category">{article.data.category}</span>
+      </div>
+      <div class="home-latest-copy">
+        <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+        <h3>{article.data.title}</h3>
+        <p>{article.data.description}</p>
+        <span class="home-latest-read">Leggi l’articolo</span>
+      </div>
+    </a>)}
   </div>
   <a class="cinema-all-projects dark-link" href="/articoli/">Esplora tutti gli articoli →</a>
 </div></section>
