@@ -302,3 +302,6 @@ body .footer a:hover{color:#8fe3fa!important}
 html[data-site-mode] body .footer{background:#173652!important;color:#fff!important;border-top:0!important}
 html[data-site-mode] body .footer a,html[data-site-mode] body .footer .footer-brand{color:#fff!important}
 html[data-site-mode] body .footer p,html[data-site-mode] body .footer small{color:#e1edf7!important}
+
+/* Titolo dell'approccio: azzurro chiaro ad alto contrasto sul pannello blu. */
+html[data-site-mode] body .print3d-manifesto-clean h2{color:#8fe3fa!important;text-shadow:0 2px 12px #02091466!important}
