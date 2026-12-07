@@ -309,6 +309,28 @@ body:has(.cinema-hero) .cinema-hero-image{display:grid;grid-template-rows:auto m
 body:has(.cinema-hero) .cinema-hero-image>span,body:has(.cinema-hero) .cinema-hero-image time{position:static;display:block!important;transform:none;max-width:none;white-space:normal;padding:0;background:transparent;color:#173252;font-size:13px;letter-spacing:0}
 body:has(.cinema-hero) .cinema-hero-image img{display:block;width:100%;height:clamp(230px,26vw,360px);object-fit:contain;background:#edf2f7;border-radius:4px}
 body:has(.cinema-hero) .cinema-hero-image time{font-size:15px;font-weight:800;color:#173252}
+/* Revisione leggibilità homepage e Stampa 3D */
+body:has(.cinema-hero) .cinema-hero{max-width:none;width:100%;padding-left:max(36px,calc((100vw - 1220px)/2 + 36px));padding-right:max(36px,calc((100vw - 1220px)/2 + 36px));background:#4b5563!important}
+body:has(.cinema-hero) .cinema-hero-copy{color:#fff}
+body:has(.cinema-hero) .cinema-hero-copy>p:not(.cinema-kicker){color:#f2f5f8}
+body:has(.cinema-hero) .cinema-button.primary{background:#102a4b;border-color:#102a4b;color:#fff!important}
+body:has(.cinema-hero) .cinema-button:not(.primary){background:#fff;border-color:#fff;color:#102a4b!important}
+body:has(.cinema-hero) .cinema-hero-image{background:#f3f5f7;color:#102a4b}
+body:has(.cinema-hero) .cinema-hero-image time{background:#e2e7ec;color:#102a4b;padding:10px 12px;border-radius:4px}
+body:has(.cinema-hero) .cinema-past{background:#f3f5f7!important}
+body:has(.cinema-hero) .cinema-past-copy .cinema-button.primary{background:#102a4b;color:#fff!important}
+body:has(.cinema-hero) .cinema-past-photo{background:#e2e7ec;border:0;padding:24px}
+body:has(.cinema-hero) .cinema-past-photo img{width:100%;max-width:760px;margin:auto;height:300px;object-fit:contain!important;background:transparent!important}
+body:has(.cinema-hero) .footer{background:#26384d;color:#fff;border-top:0}
+body:has(.cinema-hero) .footer a,body:has(.cinema-hero) .footer-brand{color:#fff}
+body:has(.cinema-hero) .footer p,body:has(.cinema-hero) .footer small{color:#d8e6f4}
+body:has(.cinema-hero) .footer a:hover{color:#8fe3fa}
+.print3d-manifesto-clean .eyebrow,.print3d-manifesto-clean h2,.print3d-manifesto-clean p{color:#f4f8ff!important}
+.print3d-card img{width:86%;margin:0 auto;object-fit:contain;background:#0b1729}
+.print3d-card div{background:#101e35}
+.print3d-hero-art img{object-fit:contain;background:#0b1729}
+@media(max-width:850px){body:has(.cinema-hero) .cinema-hero{padding-left:28px;padding-right:28px}}
+@media(max-width:600px){body:has(.cinema-hero) .cinema-hero{padding-left:20px;padding-right:20px}.print3d-card img{width:78%}}
 body:has(.cinema-hero) .home-paths{border-color:#ced9e5}
 body:has(.cinema-hero) .home-paths span{color:#314864}
 body:has(.cinema-hero) .cinema-section-head>p,body:has(.cinema-hero) .cinema-project-copy>p:not(.cinema-kicker),body:has(.cinema-hero) .cinema-past-copy>p:not(.cinema-kicker){color:#263d58}
