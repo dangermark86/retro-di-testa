@@ -299,3 +299,6 @@ body .footer{background:#173652!important;color:#fff!important;border-top:0!impo
 body .footer a,body .footer .footer-brand{color:#fff!important}
 body .footer p,body .footer small{color:#e1edf7!important}
 body .footer a:hover{color:#8fe3fa!important}
+html[data-site-mode] body .footer{background:#173652!important;color:#fff!important;border-top:0!important}
+html[data-site-mode] body .footer a,html[data-site-mode] body .footer .footer-brand{color:#fff!important}
+html[data-site-mode] body .footer p,html[data-site-mode] body .footer small{color:#e1edf7!important}
