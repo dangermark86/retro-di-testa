@@ -284,6 +284,12 @@ body:has(.cinema-hero):not(:has(.about-page)) .youtube-invitation{background:#ff
 
 .back-to-top{position:fixed;left:22px;bottom:22px;z-index:20;width:44px;height:44px;border:1px solid #b7c8da;border-radius:50%;background:#173652;color:#fff;font-size:24px;line-height:1;box-shadow:0 8px 20px #172b4530;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .back-to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
-.back-to-top{opacity:1;pointer-events:auto;transform:none}
+/* La freccia compare solo dopo che l'utente ha iniziato a scorrere. */
+body .back-to-top{opacity:0;pointer-events:none;transform:translateY(8px)}
+body .back-to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
 .back-to-top:hover{background:#245d8c}
 @media(max-width:600px){.back-to-top{left:16px;bottom:16px;width:40px;height:40px}}
+
+/* La hero Stampa 3D resta dentro una colonna editoriale, con aria bianca ai lati. */
+.print3d-hero-overlay{max-width:1220px!important;width:calc(100% - 72px)!important;margin-inline:auto!important;border-radius:0 0 24px 24px!important}
+@media(max-width:600px){.print3d-hero-overlay{width:calc(100% - 32px)!important;border-radius:0 0 16px 16px!important}}
