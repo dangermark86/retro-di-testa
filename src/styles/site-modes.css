@@ -269,3 +269,20 @@ body:has(.cinema-hero):not(:has(.about-page)) .cinema-manifesto,body:has(.cinema
 body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero *{color:#182433!important;text-shadow:none!important}
 body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(.cinema-button,.button){color:#fff!important;background:#173652!important;border-color:#173652!important}
 body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(article,figure,.cinema-card,.cinema-latest-card){background:#fff!important;border-color:#cdd5de!important}
+
+/* Pulizia finale: le immagini non devono avere cornici blu decorative. */
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero-image{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero-image img{background:#e8edf2!important;border-radius:0!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-past-photo{background:#eef1f4!important;border:0!important;padding:0!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-past-photo img{background:transparent!important;border:0!important}
+body:has(.cinema-hero):not(:has(.about-page)) .print3d-card{background:#fff!important;color:#182433!important;border:0!important;box-shadow:0 8px 22px #172b4512!important;border-radius:12px!important}
+body:has(.cinema-hero):not(:has(.about-page)) .print3d-card img{background:#eef1f4!important;border:0!important}
+body:has(.cinema-hero):not(:has(.about-page)) .print3d-card div{background:#fff!important}
+body:has(.cinema-hero):not(:has(.about-page)) .youtube-player{background:#eef1f4!important;border:0!important;box-shadow:none!important;border-radius:12px!important}
+body:has(.cinema-hero):not(:has(.about-page)) .youtube-placeholder{background:#173652!important;border-radius:12px!important}
+body:has(.cinema-hero):not(:has(.about-page)) .youtube-invitation{background:#fff!important;border:1px solid #cdd5de!important;box-shadow:none!important}
+
+.back-to-top{position:fixed;left:22px;bottom:22px;z-index:20;width:44px;height:44px;border:1px solid #b7c8da;border-radius:50%;background:#173652;color:#fff;font-size:24px;line-height:1;box-shadow:0 8px 20px #172b4530;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+.back-to-top:hover{background:#245d8c}
+@media(max-width:600px){.back-to-top{left:16px;bottom:16px;width:40px;height:40px}}
