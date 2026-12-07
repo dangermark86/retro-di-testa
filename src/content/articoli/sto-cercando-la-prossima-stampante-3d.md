@@ -7,9 +7,9 @@ date: "2026-12-06"
 draft: false
 customPage: false
 tags: ["Stampa 3D"]
-image: "/immagini/stampa-3d/scelta-stampante/copertina-ricerca-stampante-3d.png"
-imageAlt: "Stampante 3D in un laboratorio domestico mentre realizza una parte di cassa acustica"
-imageCaption: "Immagine di copertina editoriale: rappresenta i progetti che voglio riprendere, non è una fotografia della Creator 5 Pro."
+image: "/immagini/stampa-3d/scelta-stampante/creator-5-pro-editoriale.png"
+imageAlt: "Flashforge Creator 5 Pro su un tavolo da lavoro con quattro teste indipendenti e oggetti stampati"
+imageCaption: "Flashforge Creator 5 Pro in un laboratorio: quattro teste indipendenti, bobine laterali e alcuni oggetti stampati. Immagine editoriale generata per Retro di testa."
 ---
 
 L’ultima stampante 3D che ho avuto è stata la Creality K2 Plus. A un certo punto ho deciso di venderla: stampavo poco, la macchina restava ferma a prendere polvere e durante l’utilizzo avevo incontrato diversi problemi. L’ho venduta online a un prezzo ragionevole e per qualche mese ho pensato che la stampa 3D fosse ormai un hobby messo da parte.

@@ -293,3 +293,9 @@ body .back-to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
 /* La hero Stampa 3D resta dentro una colonna editoriale, con aria bianca ai lati. */
 .print3d-hero-overlay{max-width:1220px!important;width:calc(100% - 72px)!important;margin-inline:auto!important;border-radius:0 0 24px 24px!important}
 @media(max-width:600px){.print3d-hero-overlay{width:calc(100% - 32px)!important;border-radius:0 0 16px 16px!important}}
+
+/* Footer leggibile su ogni pagina: fondo blu, testo chiaro e contrasto stabile. */
+body .footer{background:#173652!important;color:#fff!important;border-top:0!important}
+body .footer a,body .footer .footer-brand{color:#fff!important}
+body .footer p,body .footer small{color:#e1edf7!important}
+body .footer a:hover{color:#8fe3fa!important}
