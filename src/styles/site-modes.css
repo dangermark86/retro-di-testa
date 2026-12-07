@@ -237,3 +237,35 @@ html[data-site-mode=retro] .article .prose blockquote strong,
   .print3d-section-grid article{padding:24px}
   .print3d-section-note{padding:24px 20px}
 }
+
+/* Palette editoriale neutra: Cosmo resta solo nella pagina Chi sono. */
+html[data-site-mode=cosmo]:not(:has(.about-page)) body,html[data-site-mode=cosmo]:not(:has(.about-page)) main{background:#eef1f4!important;color:#182433!important;background-image:none!important;animation:none!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) body:before{display:none!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .header{background:#173652!important;color:#fff!important;border-color:#173652!important;box-shadow:0 6px 18px #12253833!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .header .brand,html[data-site-mode=cosmo]:not(:has(.about-page)) .header .brand-sub,html[data-site-mode=cosmo]:not(:has(.about-page)) .header nav a{color:#fff!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-hero,.cinema-rail,.cinema-project,.cinema-editorial,.cinema-past,.cinema-manifesto,.cinema-lower,.article,.archive,.projects-page,.project-page,.guide-archive){background:#eef1f4!important;color:#182433!important;background-image:none!important;border-color:#cdd5de!important;box-shadow:none!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .cinema-hero:after{display:none!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-hero h1,.cinema-hero-copy>p:not(.cinema-kicker),.cinema-section-head h2,.cinema-project-copy h3,.cinema-editorial-card h3,.cinema-past-copy h2,.cinema-manifesto p,h1,h2,h3){color:#182433!important;text-shadow:none!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-section-head>p,.cinema-project-copy>p:not(.cinema-kicker),.cinema-past-copy>p:not(.cinema-kicker),.cinema-editorial-card>p:last-child){color:#485769!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-project-card,.cinema-editorial-card,.article-card,.project-card,.guide-card){background:#fff!important;color:#182433!important;border:1px solid #cdd5de!important;box-shadow:0 10px 24px #172b4512!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .cinema-rail{border-block-color:#cdd5de!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .cinema-rail a{border-color:#cdd5de!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-rail small,.card-meta){color:#485769!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-rail b,.cinema-kicker,.cinema-number,.text-link){color:#245d8c!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-button.primary,.button.dark){background:#173652!important;border-color:#173652!important;color:#fff!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-manifesto,.cinema-past){background:#dbe3ea!important}
+html[data-site-mode=cosmo]:not(:has(.about-page)) .footer{background:#eef1f4!important;color:#182433!important;border-color:#cdd5de!important}
+
+/* Override homepage: neutra fuori da Chi sono, indipendente dal tema attivo. */
+body:has(.cinema-hero):not(:has(.about-page)){background:#eef1f4!important;color:#182433!important;background-image:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero,body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero:before,body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero:after{background:#eef1f4!important;background-image:none!important;color:#182433!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(h1,h2,h3,p,.cinema-word){color:#182433!important;text-shadow:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero-copy>p:not(.cinema-kicker),body:has(.cinema-hero):not(:has(.about-page)) .cinema-section-head>p{color:#485769!important}
+body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-rail,.cinema-project,.cinema-editorial,.cinema-past,.cinema-manifesto,.cinema-lower){background:#eef1f4!important;color:#182433!important;border-color:#cdd5de!important;background-image:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-project-card,.cinema-editorial-card){background:#fff!important;color:#182433!important;border-color:#cdd5de!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-manifesto,body:has(.cinema-hero):not(:has(.about-page)) .cinema-past{background:#dbe3ea!important}
+
+/* Contrasto finale hero homepage */
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero *{color:#182433!important;text-shadow:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(.cinema-button,.button){color:#fff!important;background:#173652!important;border-color:#173652!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(article,figure,.cinema-card,.cinema-latest-card){background:#fff!important;border-color:#cdd5de!important}
