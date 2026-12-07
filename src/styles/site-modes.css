@@ -264,3 +264,8 @@ body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero-copy>p:not(.cinema-ki
 body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-rail,.cinema-project,.cinema-editorial,.cinema-past,.cinema-manifesto,.cinema-lower){background:#eef1f4!important;color:#182433!important;border-color:#cdd5de!important;background-image:none!important}
 body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-project-card,.cinema-editorial-card){background:#fff!important;color:#182433!important;border-color:#cdd5de!important}
 body:has(.cinema-hero):not(:has(.about-page)) .cinema-manifesto,body:has(.cinema-hero):not(:has(.about-page)) .cinema-past{background:#dbe3ea!important}
+
+/* Contrasto finale hero homepage */
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero *{color:#182433!important;text-shadow:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(.cinema-button,.button){color:#fff!important;background:#173652!important;border-color:#173652!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(article,figure,.cinema-card,.cinema-latest-card){background:#fff!important;border-color:#cdd5de!important}
