@@ -348,3 +348,18 @@ body:has(.cinema-hero) .cinema-manifesto{background:#173252}
 body:has(.cinema-hero) .cinema-all-projects,body:has(.cinema-hero) .home-latest-read{color:#245d9a}
 @media(max-width:850px){body:has(.cinema-hero) .cinema-hero{grid-template-columns:1fr}body:has(.cinema-hero) .cinema-project-card{grid-template-columns:1fr}}
 @media(max-width:600px){body:has(.cinema-hero) .cinema-hero{padding:38px 20px}body:has(.cinema-hero) .cinema-hero h1{font-size:clamp(42px,11vw,58px)}body:has(.cinema-hero) .cinema-hero-image img{height:230px}body:has(.cinema-hero) .cinema-hero-image time{display:block!important}}
+/* Contrasto finale: una sola gerarchia visiva per la homepage */
+body:has(.cinema-hero) .cinema-hero{max-width:none!important;width:100%!important;background:#4b5563!important;color:#fff!important;padding-left:max(20px,calc((100vw - 1220px)/2 + 36px));padding-right:max(20px,calc((100vw - 1220px)/2 + 36px))}
+body:has(.cinema-hero) .cinema-hero-copy>p:not(.cinema-kicker){color:#f4f7fa!important}
+body:has(.cinema-hero) .cinema-button.primary{background:#102a4b!important;color:#fff!important;border-color:#102a4b!important}
+body:has(.cinema-hero) .cinema-button:not(.primary){background:#fff!important;color:#102a4b!important;border-color:#fff!important}
+body:has(.cinema-hero) .cinema-hero-image{background:#f3f5f7!important;color:#102a4b!important}
+body:has(.cinema-hero) .cinema-hero-image time{background:#e2e7ec!important;color:#102a4b!important}
+body:has(.cinema-hero) .cinema-past{background:#f3f5f7!important}
+body:has(.cinema-hero) .cinema-past-photo{background:#e2e7ec!important}
+body:has(.cinema-hero) .cinema-past-photo span{color:#102a4b!important;background:transparent!important}
+body:has(.cinema-hero) .footer{background:#26384d!important;color:#fff!important;border-top:0!important}
+body:has(.cinema-hero) .footer a,body:has(.cinema-hero) .footer-brand{color:#fff!important}
+body:has(.cinema-hero) .footer p,body:has(.cinema-hero) .footer small{color:#d8e6f4!important}
+body:has(.cinema-hero) .print3d-card img{width:82%;height:220px;object-fit:contain!important;margin-inline:auto}
+body:has(.cinema-hero) .print3d-manifesto-clean h2,body:has(.cinema-hero) .print3d-manifesto-clean p,body:has(.cinema-hero) .print3d-manifesto-clean .eyebrow{color:#f4f8ff!important}
