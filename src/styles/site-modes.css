@@ -255,3 +255,12 @@ html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-rail b,.cinema-kic
 html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-button.primary,.button.dark){background:#173652!important;border-color:#173652!important;color:#fff!important}
 html[data-site-mode=cosmo]:not(:has(.about-page)) :is(.cinema-manifesto,.cinema-past){background:#dbe3ea!important}
 html[data-site-mode=cosmo]:not(:has(.about-page)) .footer{background:#eef1f4!important;color:#182433!important;border-color:#cdd5de!important}
+
+/* Override homepage: neutra fuori da Chi sono, indipendente dal tema attivo. */
+body:has(.cinema-hero):not(:has(.about-page)){background:#eef1f4!important;color:#182433!important;background-image:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero,body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero:before,body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero:after{background:#eef1f4!important;background-image:none!important;color:#182433!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero :is(h1,h2,h3,p,.cinema-word){color:#182433!important;text-shadow:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-hero-copy>p:not(.cinema-kicker),body:has(.cinema-hero):not(:has(.about-page)) .cinema-section-head>p{color:#485769!important}
+body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-rail,.cinema-project,.cinema-editorial,.cinema-past,.cinema-manifesto,.cinema-lower){background:#eef1f4!important;color:#182433!important;border-color:#cdd5de!important;background-image:none!important}
+body:has(.cinema-hero):not(:has(.about-page)) :is(.cinema-project-card,.cinema-editorial-card){background:#fff!important;color:#182433!important;border-color:#cdd5de!important}
+body:has(.cinema-hero):not(:has(.about-page)) .cinema-manifesto,body:has(.cinema-hero):not(:has(.about-page)) .cinema-past{background:#dbe3ea!important}
